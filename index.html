@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Computing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* BASE & THEME */
+        :root {
+            --color-dark-bg: #292929; /* Dark Charcoal Gray */
+            --color-light-bg: #383838; /* Slightly Lighter Gray for contrast elements */
+            --color-accent-primary: #00FFFF; /* Electric Cyan Blue (Primary Glow) */
+            --color-accent-secondary: #0099FF; /* Deeper Blue (Accent/Header) */
+            --color-text-light: #E8E8E8;
+            --shadow-glow: 0 0 10px var(--color-accent-primary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* FONT CHANGE FOR CLEAN, FUTURISTIC FEEL */
+        body {
+            font-family: 'Roboto Mono', 'Consolas', monospace, sans-serif; 
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            background: var(--color-dark-bg);
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* HEADER & LOGO */
+        .top-bar {
+            width: 100%;
+            height: 80px;
+            background: var(--color-light-bg);
+            border-bottom: 2px solid var(--color-accent-primary);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--color-accent-primary);
+            text-shadow: 0 0 5px var(--color-accent-primary);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .page-content {
+            padding: 40px;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+            text-shadow: 0 0 8px var(--color-accent-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--color-text-light);
+            font-size: 1.1em;
+        }
+
+        .content {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            padding: 30px;
+            border: 1px solid var(--color-accent-secondary);
+            border-radius: 10px;
+            background: var(--color-light-bg);
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.4); 
+        }
+        .content h3 {
+            color: var(--color-accent-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* BUTTONS */
+        button {
+            background: var(--color-accent-primary);
+            color: var(--color-dark-bg);
+            border: none;
+            padding: 12px 30px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 25px;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: 0 0 5px var(--color-accent-primary);
+        }
+
+        button:hover {
+            background: var(--color-accent-secondary);
+            color: var(--color-text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px var(--color-accent-secondary);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-accent-primary);
+        }
+
+        .footer button {
+            background: none;
+            color: var(--color-accent-primary);
+            border: 2px solid var(--color-accent-primary);
+            padding: 8px 20px;
+            font-size: 14px;
+            border-radius: 5px;
+            text-transform: none;
+            transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+            font-weight: normal;
+            box-shadow: none;
+        }
+
+        .footer button:hover {
+            background: var(--color-accent-primary);
+            color: var(--color-dark-bg);
+            transform: scale(1.05);
+            box-shadow: 0 0 10px var(--color-accent-primary);
+        }
+
+        /* TOPICS GRID ENHANCEMENT */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* RESPONSIVE FIX */
+        @media (max-width: 900px) {
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .topics-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .page-content {
+                padding: 20px;
+            }
+        }
+
+        .topic-card {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid var(--color-accent-secondary);
+            border-radius: 10px;
+            background: var(--color-light-bg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .topic-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--color-accent-primary);
+            background: var(--color-light-bg);
+            border-color: var(--color-accent-primary);
+        }
+
+        .topic-card:hover h2, .topic-card:hover button {
+            color: var(--color-accent-primary);
+            text-shadow: 0 0 5px var(--color-accent-primary);
+        }
+
+        .topic-card h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent-secondary);
+        }
+        .topic-card:hover button {
+            background: var(--color-accent-primary);
+            color: var(--color-dark-bg);
+            border: none;
+            box-shadow: 0 0 10px var(--color-accent-primary);
+        }
+
+        .contact-info {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--color-light-bg);
+            border-radius: 10px;
+            border: 1px solid var(--color-accent-primary);
+        }
+
+        .contact-info h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--color-accent-secondary);
+            text-shadow: 0 0 5px var(--color-accent-secondary);
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+            line-height: 1.6;
+            color: var(--color-text-light);
+        }
+
+        .profile {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--color-light-bg);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 100px;
+            border: 5px solid var(--color-accent-primary);
+            box-shadow: 0 0 15px var(--color-accent-primary);
+        }
+
+        .topic-content {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: var(--color-text-light);
+        }
+
+        .topic-content h2 {
+            margin-bottom: 20px;
+            color: var(--color-accent-primary);
+            text-shadow: 0 0 5px var(--color-accent-primary);
+        }
+
+        .topic-content h3 {
+            color: var(--color-accent-secondary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-shadow: 0 0 3px var(--color-accent-secondary);
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+        }
+
+        .topic-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            padding-left: 0;
+        }
+        
+        /* TABLE FIXES FOR DARK THEME */
+        .topic-content table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 25px 0;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            color: var(--color-text-light);
+        }
+        .topic-content th, .topic-content td {
+            border: 1px solid #333;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .topic-content th {
+            background-color: var(--color-accent-secondary); 
+            color: var(--color-dark-bg); 
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .topic-content tr:nth-child(even) {
+            background-color: #1a1a1a;
+        }
+        .topic-content tr:nth-child(odd) {
+            background-color: var(--color-light-bg);
+        }
+        .topic-content tr:hover {
+            background-color: #2a2a2a;
+        }
+    </style>
+</head>
+<body>
+    <div class="page active" id="home">
+        <div class="top-bar">
+            <div class="logo" onclick="goToPage('home')">
+                🌐
+            </div>
+        </div>
+        <div class="page-content">
+            <h1>WORLD OF COMPUTING</h1>
+            <p class="subtitle">// INITIATING DATA LINK: CONNECTED // Welcome to the World of Computing, your dedicated resource hub for the core concepts of Information Systems and Computer Science.</p>
+
+            <div class="content">
+                <h3>// MISSION STATEMENT: KNOWLEDGE TRANSFER //</h3>
+                <p>This platform is specifically designed to support Introduction to Computing (ITC) students. Our mission is to transform complex academic subjects—from hardware components and number systems to the fundamental computing disciplines—into clear, accessible, and high-quality learning materials.</p>
+                <p>We provide essential knowledge, comprehensive comparisons, and verifiable references to ensure you have a solid foundation for your studies and future career in the computing world. Use the "Access Topics" button below to begin your learning session.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="goToPage('topics')">Access Topics</button>
+            </div>
+
+            <div class="footer">
+                <button onclick="goToPage('contact')">Contact us!</button>
+                <button onclick="goToPage('credits')">Credits</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="topics">
+        <div class="top-bar">
+            <div class="logo" onclick="goToPage('home')">
+                🌐
+            </div>
+        </div>
+        <div class="page-content">
+            <h1>STARTING TOPICS</h1>
+            <p class="subtitle">Choose any topic that you're looking forward to learn.</p>
+
+            <div class="topics-grid">
+                <div class="topic-card" onclick="goToPage('topic1')">
+                    <h2>Computer: As a discipline and Major</h2>
+                    <button>Load Data</button>
+                </div>
+                <div class="topic-card" onclick="goToPage('topic2')">
+                    <h2>Number Systems</h2>
+                    <button>Load Data</button>
+                </div>
+                <div class="topic-card" onclick="goToPage('topic3')">
+                    <h2>Data and Information</h2>
+                    <button>Load Data</button>
+                </div>
+                <div class="topic-card" onclick="goToPage('topic4')">
+                    <h2>Comparative Study on Different Types of Motherboards</h2>
+                    <button>Load Data</button>
+                </div>
+                <div class="topic-card" onclick="goToPage('topic5')">
+                    <h2>Computer Hardware and Software: Their Implementation in the Different Institutions in the Community</h2>
+                    <button>Load Data</button>
+                </div>
+                <div class="topic-card" onclick="goToPage('topic6')">
+                    <h2>Comparative Study on Different Types of Computers</h2>
+                    <button>Load Data</button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <button onclick="goToPage('contact')">Contact us!</button>
+                <button onclick="goToPage('credits')">Credits</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="topic1">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Computer: As a Discipline and Major</h2>
+
+            <h3>Computer Science as a Discipline</h3>
+            <p>
+                Computer Science is the field of study focused on <strong>computing</strong>, integrating <strong>theory, abstraction, and design</strong> as its core foundation. It distinctively frames problem-solving by seeking to identify and utilize basic conceptual principles in different contexts.
+            </p>
+            <p>
+                The field began growing rapidly because of the increasing demand for faster and more efficient ways to solve complex problems in mathematics, science, and engineering. It became an academic discipline in the <strong>late 1950s and early 1960s</strong>.
+            </p>
+            <p>
+                Computer Science is the <strong>foundation of all computing disciplines</strong>. It includes a range of subareas like machine learning, natural language processing, computing systems, networking, operating systems, AI, and human factors.
+            </p>
+
+            <hr>
+
+            <h3>The 5 Computing Disciplines/Majors</h3>
+            <p>
+                Computer Science is one of five major disciplines that all have computing as their objective but are distinct in their perspective and focus. The five computing disciplines are:
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    <strong>1. Computer Science:</strong> The study of computer hardware, software, and systems to solve real-world problems through computing.
+                </li>
+                <li>
+                    <strong>2. Computer Engineering:</strong> Focuses on designing computer systems and hardware that power everyday devices. Computer engineers work more on hardware than software, applying programming skills to create software for their hardware.
+                </li>
+                <li>
+                    <strong>3. Information Technology (IT):</strong> The study of computing that focuses on <strong>managing, processing, and protecting information</strong>.
+                </li>
+                <li>
+                    <strong>4. Information Systems (IS):</strong> Focuses on handling information processes as they flow through five stages: <strong>input, processing, storage, output, and feedback</strong>.
+                </li>
+                <li>
+                    <strong>5. Software Engineering:</strong> Focuses on designing and creating applications to solve real-world problems. They develop and test everything from computer games to network control systems, and also improve and maintain software built by others.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>Science, C. (2014, August 5). What is Computer Science? Computer Science.</p>
+            <p>Southwest Minnesota State University. (n.d.). Computer Science: Disciplinary Perspective | English 251 Open Textbook | Southwest Minnesota State University. https://otb.smsu.edu/sections/section2-disciplinary-perspectives/computer-science/computer-science-home.html</p>
+            <p>Michigan Technological University. (2025, April 9). What is Computer Science? https://www.mtu.edu/cs/what/</p>
+            <p>Belford, G, G., Tucker, & Allen. (2025, September 3). Computer science | Definition, Types, & Facts. Encyclopedia Britannica. https://www.britannica.com/science/computer-science</p>
+            <p>Ciit.Content.Admin. (2025, June 25). What is Computer Science, and How Does It Shape Today’s World? CIIT Philippines School - Multimedia Arts, Web Design, 3D Animation, Mobile Game Development. https://www.ciit.edu.ph/what-is-computer-science/</p>
+            <p>Staff, C. (2025, June 30). What is computer science? Career paths and degree options. Coursera. https://www.coursera.org/articles/software-engineer</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+    <div class="page" id="topic2">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Number Systems</h2>
+
+            <h3>What is a Number System?</h3>
+            <p>
+                A number system (or numeral system) is a framework that uses a set of rules and symbols to represent numerical quantities. While humans are most familiar with the Decimal (Base 10) system, digital devices and computers must rely on a two-state system, the Binary (Base 2) system.
+            </p>
+            <p>
+                Every number system is a positional value system, meaning the value of a digit depends on its position relative to the radix point, where each position is a successive power of the system's base (or radix). Understanding these systems is fundamental to comprehending computer organization and digital electronics.
+            </p>
+
+            <hr>
+
+            <h3>The Four Core Number Systems in Computing</h3>
+            <p>
+                Computer architecture typically utilizes four primary number systems for representing, processing, and storing data:
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    1. Binary (Base 2): Uses only two digits: 0 and 1. This is the fundamental language of computers, as it mirrors the two states of electronic circuits (on/off). Each digit is known as a bit.
+                </li>
+                <li>
+                    2. Decimal (Base 10): Uses ten digits: 0 through 9. This is the standard number system for human interaction, but computers must convert it before internal processing.
+                </li>
+                <li>
+                    3. Octal (Base 8): Uses eight digits: 0 through 7. It is used as a compact shorthand for binary, as one octal digit is equivalent to a group of three binary bits.
+                </li>
+                <li>
+                    4. Hexadecimal (Base 16): Uses ten digits and six letters: 0-9 and A-F (where A=10, F=15). It is widely used in programming and memory addressing, as one hex digit is equivalent to a group of four binary bits.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>Conversions and Relevance</h3>
+            <p>
+                The ability to convert numbers between these bases is crucial for programmers and engineers for debugging and data interpretation. Conversions often involve two primary methods:
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    Repeated Division: Used to convert a Decimal number to another base. You divide the number repeatedly by the new base, taking the remainders in reverse order.
+                </li>
+                <li>
+                    Positional Weight Summation: Used to convert any base number (Binary, Octal, Hexadecimal) into Decimal. Each digit is multiplied by its positional weight (a power of the base), and the products are summed.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>Athapathu, R. (2017, November 30). Number Systems — Decimal, Binary, Octal and Hexadecimal. Coder's Corner | Medium.</p>
+            <p>BYJU'S. (n.d.). Number System in Maths.</p>
+            <p>Sathyabama. (n.d.). Number System (PDF).</p>
+            <p>Scribd. (2020). Binary and Number System Conversions (PDF).</p>
+            <p>Scribd. (2016). Number System in Computer (PDF).</p>
+            <p>Study.com. (n.d.). Converting Between Binary, Decimal, Octal & Hexadecimal Numbers.</p>
+            <p>Testbook. (n.d.). Types of Number System in Computer: Binary, Decimal, Octal & Hexa.</p>
+            <p>Tutorials Point. (n.d.). Basics of Computers - Number System.</p>
+            <p>NxtWave. (n.d.). Number System in Computer Organization: Its Types & Examples.</p>
+            <p>Wikipedia. (n.d.). Numeral system.</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+<div class="page" id="topic3">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Data and Information</h2>
+
+            <h3>What is Data?</h3>
+            <p>
+                Data refers to raw elements that represent numerical values, text, and visual imagery. They are unprocessed facts, meaning they are discrete in nature as they lack meaning and significance.
+            </p>
+            <p>
+                Words, numbers, measurements, and observations gathered from many sources can all be considered data. For example, a list of numbers like 50, 75, and 100 or adjectives like blue, tall, and fast are regarded as data because they are just there and have no meaning or connection.
+            </p>
+            <p>
+                Although data is the foundation of any knowledge system, it cannot yield true understanding unless it is processed or structured. Data is merely the raw material. Data comes in various forms, such as quantitative and qualitative data.
+            </p>
+
+            <hr>
+
+            <h3>What is Information?</h3>
+            <p>
+                As compared to data, information is processed and structured data. Context is provided for the data, which enables decision-making. Information is what you get when raw data is processed, organized, and put into context so that it becomes useful and meaningful.
+            </p>
+            <p>
+                For instance, if a student's exam scores are 50, 75, and 100, they become information since they provide us with particular details about the student's performance. Decision-making, inference, and pattern recognition are all made possible by information.
+            </p>
+
+            <hr>
+
+            <h3>Converting Data to Information</h3>
+            <p>
+                The conversion of raw data into comprehensive information involves a few key steps:
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>Processing</li>
+                <li>Organizing</li>
+                <li>Interpreting</li>
+                <li>Structuring</li>
+            </ul>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>Jain, S. (2025, February 19). What is Data vs. What is Information? | Bloomfire. Bloomfire.</p>
+            <p>GeeksforGeeks. (2025, July 12). Difference between Information and Data. GeeksforGeeks.</p>
+            <p>Tettra. (2025, February 13). Data vs Information vs Knowledge: What Are The Differences? - Tettra.</p>
+            <p>Financial Crime Academy. (2025, July 30). What is data and information? Their difference explained. Financial Crime Academy.</p>
+            <p>Admin. (2022, May 12). Difference between data and information. BYJUS.</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+    <div class="page" id="topic4">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Comparative Study on Different Types of Motherboards</h2>
+
+            <h3>The Role of the Motherboard</h3>
+            <p>
+                A computer would not be running without a motherboard, as the internal parts of a computer would need to be attached and inserted into their specific slot within the components of the motherboard. As technology advances, computers have demanded more parts and requirements, and the motherboard, the "mother of all computer parts," is what allows each and every part of a computer system to run.
+            </p>
+            <p>
+                When building a personal computer, it is important to conduct research and consider the kind of build you are trying to achieve, whether it be a compact, medium-sized, optimized for airflow, or a full-sized system for maximum performance. To achieve the desired performance, a motherboard's form factor has to be considered for full optimization of a system.
+            </p>
+
+            <hr>
+
+            <h3>Motherboard Form Factors and Specifications</h3>
+            <p>
+                The specifications of a motherboard’s form factor consist of its build type, the number of slots for a CPU, the number of slots for RAM (Memory), the kind of chipset, BIOS type, the number of PCI slots, the number of SATA slots, and its built-in features. A computer’s performance is based solely on the motherboard and what kind of parts it supports, as well as its built-in features that enhance the performance of its ports.
+            </p>
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <thead>
+                    <tr style="background-color: var(--color-accent-secondary); color: var(--color-dark-bg);">
+                        <th style="padding: 10px; border: 1px solid #333;">FORM FACTOR</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Build Type</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Memory Slots</th>
+                        <th style="padding: 10px; border: 1px solid #333;">PCI Slots</th>
+                        <th style="padding: 10px; border: 1px solid #333;">SATA Slots</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Key Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">AT Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Large and Bulky</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2-4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">6</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">0-2</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Has ports, Old Intel Chipsets</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">ATX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Full-size System</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2-4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">3-7</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4-8</td>
+                        <td style="padding: 10px; border: 1px solid #333;">USB, Expansion Slots, Modern Chipsets</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">BTX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Airflow-based design</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2-4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">3-4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4-6</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Improved Cooling Layout</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Extended-ATX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333;">High-end build</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">3</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333;">More USB Ports, 1-2 CPU slots</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">LPX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Small/Compact build</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">3</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">3</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">1-2</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Built-in card slots, Old Chipsets</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Micro-ATX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Medium build</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Backward Compatible</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Mini-ITX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Small/Compact build</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Audio Boost</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Mini-ATX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Small to medium build</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Enhanced WiFi Speed</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Pico BTX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Small/Compact variant of BTX</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Dual Independent Display</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Standard-ATX Motherboard</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Full-size System</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Audio and Power Connectors</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>Everything You’ll Ever Need to Know About ATX Motherboards . (n.d.). Blog.dfi.com. https://blog.dfi.com/en/atx-motherboards</p>
+            <p>AT (form factor) . (2022, February 19). Wikipedia. https://en.wikipedia.org/wiki/AT</p>
+            <p>BTX Motherboard Specifications . (2025). Evercase.co.uk. https://www.evercase.co.uk/BTXBoardSpecs.htm#SlotsAndRiserCards</p>
+            <p>PRIME H510M-E - Specifications｜Motherboards｜ASUS Philippines . (2020). Asus.com. https://www.asus.com/ph/motherboards-components/motherboards/prime/prime-h510m-e/techspec/</p>
+            <p>Tech, P. (2011, September 21). blogspot . Pctechguide.com. https://www.pctechguide.com/motherboards/lpx-low-profile-extension-motherboard-form-factor</p>
+            <p>PRO H610M-E DDR4 Motherboard M-ATX - Intel 12th Gen Processors . (2018). Msi.com. https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification</p>
+            <p>MSI MEG Z690I UNIFY Gaming Motherboard ITX - Intel 12th Gen - 10+1+1 Phase, DDR5, PCIe 5.0 . (2018). Msi.com. https://www.msi.com/Motherboard/MEG-Z690I-UNIFY</p>
+            <p>ROG STRIX B850-G GAMING WIFI . (2024). @ROG. https://rog.asus.com/ph/motherboards/rog-strix/rog-strix-b850-g-gaming-wifi/</p>
+            <p>Intel BOXDQ965WCEKR LGA 775 Pico-BTX Intel Motherboard . (2021). Newegg.com. https://www.newegg.com/boxdq965wcekr-picobtx-intel-motherboard-intel-q965-express-lga-775/p/N82E16813121061</p>
+            <p>Corsair Gaming. (2024, June 21). ATX vs MicroATX vs Mini-ITX: What’s the Difference? Corsair.com. https://www.corsair.com/us/en/explorer/diy-builder/cases/atx-vs-microatx-vs-mini-itx-whats-the-difference/</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+    <div class="page" id="topic5">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Computer Hardware and Software: Their Implementation in the Different Institutions in the Community</h2>
+
+            <h3>Technology in Educational Institutions</h3>
+            <p>
+                In education, technology is essential for enhancing learning experiences, supporting diverse needs, and streamlining administrative tasks. The integration of hardware and software transforms the traditional classroom into a dynamic learning environment.
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    Hardware often includes Interactive Whiteboards and Projection devices for dynamic presentations, Laptops and Tablets for personalized learning and research, and Servers for robust data management of student records.
+                </li>
+                <li>
+                    Software consists of Learning Management Systems (LMS) to manage courses, Educational Apps, Digital Libraries for research, and Collaboration Platforms like Google Classroom or Microsoft Teams.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>Technology in Healthcare</h3>
+            <p>
+                Health Information Technology (HIT) encompasses the systems used to process, store, and analyze information in the healthcare sector, improving accountability and patient outcomes while reducing costs.
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    Hardware includes Medical Workstations, specialized Body Scanners (CT, MRI), and Sensors/Trackers used to monitor patients and gather real-time data.
+                </li>
+                <li>
+                    Software is crucial and often includes Electronic Health Records (EHRs) or Electronic Medical Records (EMRs) to manage patient data, Clinical Decision Support Systems (CDSS) to aid doctors in diagnoses, Telemedicine Software for remote care, and Computerized Physician Order Entry (CPOE) to reduce medication errors.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>Technology in Business and Government</h3>
+            <p>
+                In the business and government sectors, IT systems are utilized to automate routine tasks, manage vast data volumes, and ensure efficient, compliant operations.
+            </p>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    Hardware typically involves Powerful PCs and Laptops, robust Mid-range Servers for data centers, Routers and Switches to create institutional networks, and specialized hardware like Point of Sale (POS) Systems in retail.
+                </li>
+                <li>
+                    Software includes Database Management Systems (DBMS), Operating Systems, specialized Accounting Software, Customer Relationship Management (CRM) systems, and Office Automation tools for daily clerical work.
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>ACE Electoral Knowledge Network. (n.d.). Computer Hardware and Software.</p>
+            <p>Adivi 2025. (2024, October 23). Hardware And Software Used In Education.</p>
+            <p>InvoZone. (n.d.). Healthcare Softwares Used In Hospitals And Clinics.</p>
+            <p>JBDC. (2024, June 3). Hardware and Software – What to Consider for Your Business.</p>
+            <p>NCBI Bookshelf - NIH. (n.d.). Health Information Technology - StatPearls.</p>
+            <p>NCES. (2005, January 28). Part 2: Determining Your Technology Needs (continued).</p>
+            <p>WheelHouseIT. (2022, December 20). Computer Application in Healthcare.</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+    <div class="page" id="topic6">
+    <div class="top-bar">
+        <div class="logo" onclick="goToPage('home')">🌐</div>
+    </div>
+    <div class="page-content">
+        <div class="topic-content" style="text-align: center;">
+            <h2>Comparative Study on Different Types of Computers</h2>
+
+            <h3>Classification by Size, Speed, and Purpose</h3>
+            <p>
+                Computers are categorized by their physical size, processing power, cost, and intended purpose. This classification allows engineers and businesses to select the correct system for tasks ranging from complex scientific research to everyday personal use. The computing power of systems typically scales from the largest, fastest Supercomputers down to the smallest Microcomputers.
+            </p>
+
+            <hr>
+
+            <h3>The Major Categories of Computing Systems</h3>
+            <ul style="display: inline-block; text-align: left; padding-left: 0; list-style-position: inside;">
+                <li>
+                    Supercomputers: These are the fastest, largest, and most expensive computers, designed for specialized applications that require immense processing power. They perform complex scientific tasks like weather forecasting, climate modeling, and nuclear simulation. Their speed is measured in FLOPS (Floating-point operations per second).
+                </li>
+                <li>
+                    Mainframe Computers: Large, powerful multi-user systems known for their reliability, security, and high-volume data handling. Mainframes support hundreds or thousands of users simultaneously and are used by large organizations (banks, government agencies) for critical tasks like bulk transaction processing and managing massive databases.
+                </li>
+                <li>
+                    Minicomputers (Midrange): These machines are intermediate in size and power, sitting between mainframes and personal computers. They are multi-user systems typically used by medium-sized businesses or departments for process control, database management, and departmental servers. Many of their functions have been taken over by modern servers and workstations.
+                </li>
+                <li>
+                    Workstations: High-performance single-user computers that are more powerful than a standard personal computer. They feature specialized hardware (advanced GPUs, larger RAM) and are tailored for professionals in fields such as computer-aided design (CAD), engineering, and high-end video editing.
+                </li>
+                <li>
+                    Microcomputers (Personal Computers or PCs): The smallest, cheapest, and most common type of computer, designed for a single user at a time. This category includes desktops, laptops, tablets, and smartphones, and is used for general tasks like office productivity, internet browsing, and gaming.
+                </li>
+                <li>
+                    Embedded Computers: These are microcontroller-based systems integrated into non-computer devices (e.g., smart appliances, vehicles) to perform specific, automated functions. They are an essential part of the Internet of Things (IoT).
+                </li>
+            </ul>
+
+            <hr>
+
+            <h3>Comparison Summary</h3>
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <thead>
+                    <tr style="background-color: var(--color-accent-secondary); color: var(--color-dark-bg);">
+                        <th style="padding: 10px; border: 1px solid #333;">Type</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Size / Cost</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Key Characteristic</th>
+                        <th style="padding: 10px; border: 1px solid #333;">Primary Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Supercomputer</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Largest / Highest Cost</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Maximum Speed (FLOPS), Parallel Processing</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Scientific simulation, weather forecasting, cryptography</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Mainframe</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Very Large / High Cost</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Reliability, Security, High-volume transaction processing</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Banking, government census, airline reservations</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Minicomputer</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Midsize / Moderate Cost</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Multi-user support for medium businesses</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Departmental servers, factory automation</td>
+                    </tr>
+                    <tr style="background-color: var(--color-light-bg);">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Workstation</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Desk-sized / High Cost</td>
+                        <td style="padding: 10px; border: 1px solid #333;">High-end CPU/GPU for single user</td>
+                        <td style="padding: 10px; border: 1px solid #333;">CAD, video editing, engineering design</td>
+                    </tr>
+                    <tr style="background-color: #1a1a1a;">
+                        <td style="padding: 10px; border: 1px solid #333; text-align: center;">Microcomputer / PC</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Small / Low Cost</td>
+                        <td style="padding: 10px; border: 1px solid #333;">Single-user processing, portability (laptops/mobiles)</td>
+                        <td style="padding: 10px; border: 1px solid #333;">General office, education, browsing, gaming</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <hr>
+
+            <h3>References</h3>
+            <p>Testbook. Different Types of Computers: Size, Purpose & Working Principle. https://testbook.com/computer-awareness/types-of-computer</p>
+            <p>BCcampus Open Publishing. Topic B: Types of computers. https://opentextbc.ca/computerstudies/chapter/types-of-computers/</p>
+            <p>Britannica. Computer | Definition, History, Operating Systems, & Facts. https://www.britannica.com/technology/computer</p>
+            <p>GeeksforGeeks. Types of Computers. https://www.geeksforgeeks.org/computer-science-fundamentals/types-of-computers/</p>
+            <p>ArtOfTesting. Different Types of Computers and Their Functions. https://artoftesting.com/types-of-computers</p>
+            <p>Unstop. Classification Of Computers | Size, Purpose, Work & More. https://unstop.com/blog/classification-of-computers</p>
+            <p>Wikipedia. Supercomputer. https://en.wikipedia.org/wiki/Supercomputer</p>
+            <p>onCrash = Reboot(). Types of Computers Classified by Size and Their Characteristics. https://oncrashreboot.com/computer-literacy-study-guide/understanding-computer-classifications/types-of-computers-by-size/</p>
+            <p>HowStuffWorks. 10 Types of Computers, From Wearables to Supercomputers. https://computer.howstuffworks.com/10-types-of-computers.htm</p>
+        </div>
+
+        <div class="footer" style="text-align: center; margin-top: 20px;">
+            <button onclick="goToPage('topics')">Back to topics</button>
+            <button onclick="goToPage('home')">Back to home</button>
+            <button onclick="goToPage('credits')">Credits</button>
+        </div>
+    </div>
+</div>
+
+    <div class="page" id="contact">
+        <div class="top-bar">
+            <div class="logo" onclick="goToPage('home')">🌐</div>
+        </div>
+        <div class="page-content">
+            <h1>Got any questions? // INITIATE COMMS //</h1>
+
+            <div class="contact-info">
+                <p>// DATA RECEIVED: Contact protocol initiated. //</p>
+
+                <h2>Contact No.</h2>
+                <p>09771420203</p>
+
+                <h2>Email:</h2>
+                <p>19020299@usc.edu.ph</p>
+
+                <h2>Instagram:</h2>
+                <p>@worldofcomputing</p>
+            </div>
+
+            <div class="footer">
+                <button onclick="goToPage('home')">Back to home</button>
+                <button onclick="goToPage('credits')">Credits</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="credits">
+        <div class="top-bar">
+            <div class="logo" onclick="goToPage('home')">🌐</div>
+        </div>
+        <div class="page-content">
+            <div class="profile">
+                <div class="profile-img">👤</div>
+                <h2>Theodore Thomas Tenchavez</h2>
+                <p><strong>// WEBSITE DEPLOYMENT ENGINEER //</strong></p>
+                <p>ID Number: 19020299</p>
+                <p>University of San Carlos</p>
+                <p>BSCS-1</p>
+            </div>
+
+            <div class="footer">
+                <button onclick="goToPage('home')">Back to home</button>
+                <button onclick="goToPage('credits')">Credits</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
